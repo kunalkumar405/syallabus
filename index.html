@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- PWA Meta Tags -->
     <meta id="theme-color-meta" name="theme-color" content="#4f46e5">
     <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="text-slate-800 pb-12 sm:pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+<body class="text-slate-800 pb-12 sm:pb-24 selection:bg-indigo-100 selection:text-indigo-900 overflow-x-hidden">
 
     <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 md:pt-8 relative z-10" id="main-content">
 
@@ -37,7 +37,7 @@
             <div class="flex items-center gap-3">
                 <div class="relative group">
                     <img src="logo.png" alt="Class 12th Tracker Logo"
-                        class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl shadow-md shadow-indigo-500/20 object-cover border border-indigo-100/60 transition-transform duration-300 group-hover:scale-105">
+                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md shadow-indigo-500/20 object-cover border border-indigo-100/60 transition-transform duration-300 group-hover:scale-105">
                     <div class="absolute inset-0 rounded-2xl bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                 </div>
                 <div>
@@ -51,8 +51,8 @@
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-400 font-semibold flex items-center gap-1.5">
                         <span class="italic text-indigo-500">"Better Than Yesterday"</span>
-                        <span class="text-slate-300">•</span>
-                        <span>PCM / PCB</span>
+                        <span class="text-slate-300">&bull;</span>
+                        <span>PCB + English</span>
                     </p>
                 </div>
             </div>
@@ -60,23 +60,23 @@
             <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
                 <!-- Navigation Tabs (SPA Switcher) -->
                 <nav class="flex bg-slate-200/80 p-1 rounded-2xl shadow-inner border border-slate-200/80 text-xs sm:text-sm font-bold w-full sm:w-auto" aria-label="Exam Sections">
-                    <button id="tab-btn-board" onclick="switchSection('board')"
+                    <button type="button" id="tab-btn-board" onclick="switchSection('board')"
                         class="nav-tab-btn active flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl text-indigo-600 bg-white shadow-sm transition-all duration-200">
-                        <span>🎓</span>
+                        <span aria-hidden="true">🎓</span>
                         <span>Board Exams</span>
                     </button>
-                    <button id="tab-btn-halfyearly" onclick="switchSection('halfyearly')"
+                    <button type="button" id="tab-btn-halfyearly" onclick="switchSection('halfyearly')"
                         class="nav-tab-btn flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl text-slate-600 hover:text-slate-900 transition-all duration-200">
-                        <span>📅</span>
+                        <span aria-hidden="true">📅</span>
                         <span>Half Yearly</span>
                         <span class="ml-1 bg-amber-100 text-amber-800 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md hidden sm:inline-block">Oct 15</span>
                     </button>
                 </nav>
 
                 <!-- PWA Install Button -->
-                <button id="install-app-btn"
+                <button type="button" id="install-app-btn"
                     class="hidden bg-indigo-50 text-indigo-600 border border-indigo-200 hover:bg-indigo-100 px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 flex-shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>
@@ -88,10 +88,16 @@
         <!-- Global Search / Chapter Filter Bar -->
         <div class="mb-6 relative">
             <div class="relative flex items-center">
-                <span class="absolute left-4 text-slate-400 text-sm">🔍</span>
+                <span class="absolute left-4 text-slate-400 text-sm pointer-events-none" aria-hidden="true">🔍</span>
                 <input type="text" id="chapter-search-input" oninput="handleChapterSearch(event)"
-                    placeholder="Search chapters (e.g., Optics, Current, Solutions, Electrochemistry)..."
-                    class="w-full bg-white/90 backdrop-blur-sm border border-slate-200 hover:border-slate-300 focus:border-indigo-500 rounded-2xl pl-11 pr-4 py-2.5 text-xs sm:text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 shadow-xs transition-all">
+                    aria-label="Search chapters"
+                    placeholder="Search chapters, authors, or books (e.g., Optics, Flamingo, Vistas, The Last Lesson)..."
+                    class="w-full bg-white/90 backdrop-blur-sm border border-slate-200 hover:border-slate-300 focus:border-indigo-500 rounded-2xl pl-11 pr-10 py-2.5 text-xs sm:text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 shadow-sm transition-all">
+                <button type="button" id="chapter-search-clear" onclick="clearChapterSearch()"
+                    aria-label="Clear search"
+                    class="hidden absolute right-3 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center text-xs font-bold transition-colors">
+                    &times;
+                </button>
             </div>
         </div>
 
@@ -104,7 +110,8 @@
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 lg:gap-8 mb-2">
                     <div class="w-full lg:w-[50%]">
                         <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold mb-3 border border-indigo-100">
-                            <span>🏆</span> Full 37-Chapter Board Coverage
+                            <span aria-hidden="true">🏆</span>
+                            <span id="board-total-badge">Full 56-Chapter Board Coverage</span>
                         </div>
                         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-2 tracking-tight leading-tight">
                             Mission Board <span class="text-indigo-600 block sm:inline">Exams</span>
@@ -124,17 +131,17 @@
                             </div>
                             <div class="flex justify-between text-xs sm:text-sm font-medium">
                                 <span class="text-slate-500"><span id="completed-count" class="text-slate-800 font-bold">0</span> Done</span>
-                                <span class="text-slate-500"><span id="remaining-count" class="text-rose-500 font-bold">37</span> Left (Total 37)</span>
+                                <span class="text-slate-500"><span id="remaining-count" class="text-rose-500 font-bold">56</span> Left (Total <span id="total-count">56</span>)</span>
                             </div>
                         </div>
 
                         <div class="mt-6 sm:mt-8">
-                            <button onclick="openFocusSetup()"
+                            <button type="button" onclick="openFocusSetup()"
                                 class="group relative inline-flex items-center justify-center px-5 py-3.5 font-bold text-white transition-all duration-200 bg-indigo-600 rounded-2xl hover:bg-indigo-500 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 w-full sm:w-auto text-sm sm:text-base">
-                                <span class="mr-2 text-lg sm:text-xl">⏱️</span>
+                                <span class="mr-2 text-lg sm:text-xl" aria-hidden="true">⏱️</span>
                                 Start Deep Study Session
                                 <svg class="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>
@@ -144,13 +151,13 @@
 
                     <div class="w-full lg:w-[45%] flex flex-col gap-4">
                         <!-- Enhanced 7-Day Analytics Card -->
-                        <div class="bg-slate-50/90 rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-xs">
-                            <div class="flex justify-between items-center mb-3">
+                        <div class="bg-slate-50/90 rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+                            <div class="flex justify-between items-center mb-3 gap-2">
                                 <div>
-                                    <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-2 flex-wrap">
                                         <h3 class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Today's Focus</h3>
                                         <span id="study-streak-badge" class="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full">
-                                            🔥 0 Day Streak
+                                            🔥 0 Days Streak
                                         </span>
                                     </div>
                                     <div class="flex items-baseline gap-2 mt-0.5">
@@ -158,7 +165,7 @@
                                         <span id="today-sessions-count" class="text-xs font-semibold text-slate-400">0 Sessions</span>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right flex-shrink-0">
                                     <h3 class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">7-Day Total</h3>
                                     <span id="weekly-total-time" class="text-xs sm:text-sm font-bold text-slate-700 block">0h 0m</span>
                                 </div>
@@ -171,12 +178,12 @@
                         </div>
 
                         <!-- Board Exam Target Countdown (Target: Feb 1st) -->
-                        <div class="bg-gradient-to-br from-white to-indigo-50/60 rounded-2xl p-4 sm:p-5 border border-indigo-100/60 shadow-xs relative overflow-hidden group">
+                        <div class="bg-gradient-to-br from-white to-indigo-50/60 rounded-2xl p-4 sm:p-5 border border-indigo-100/60 shadow-sm relative overflow-hidden group">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-100 rounded-full blur-2xl opacity-40 group-hover:opacity-60 transition-opacity -mr-8 -mt-8 pointer-events-none"></div>
 
                             <div class="flex items-center justify-between mb-3 relative z-10">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-lg sm:text-xl">🎯</span>
+                                    <span class="text-lg sm:text-xl" aria-hidden="true">🎯</span>
                                     <h3 class="text-xs sm:text-sm font-bold text-indigo-900 uppercase tracking-widest">Target: Feb 1st</h3>
                                 </div>
                                 <span class="text-[10px] sm:text-xs font-bold bg-indigo-100/80 text-indigo-700 px-2 py-0.5 rounded-md">
@@ -185,22 +192,22 @@
                             </div>
 
                             <div class="flex justify-center items-center gap-1.5 sm:gap-3 text-center relative z-10">
-                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-xs border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
+                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-sm border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
                                     <span id="timer-days" class="text-xl sm:text-3xl font-black text-indigo-600 block leading-none mb-1">00</span>
                                     <p class="text-[9px] sm:text-[10px] font-bold text-indigo-400 uppercase tracking-wider">Days</p>
                                 </div>
                                 <span class="text-lg sm:text-xl font-bold text-indigo-300 timer-colon mt-[-15px] sm:mt-[-20px]">:</span>
-                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-xs border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
+                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-sm border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
                                     <span id="timer-hours" class="text-xl sm:text-3xl font-black text-indigo-600 block leading-none mb-1">00</span>
                                     <p class="text-[9px] sm:text-[10px] font-bold text-indigo-400 uppercase tracking-wider">Hrs</p>
                                 </div>
                                 <span class="text-lg sm:text-xl font-bold text-indigo-300 timer-colon mt-[-15px] sm:mt-[-20px]">:</span>
-                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-xs border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
+                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-sm border border-indigo-50 min-w-[60px] sm:min-w-[70px]">
                                     <span id="timer-minutes" class="text-xl sm:text-3xl font-black text-indigo-600 block leading-none mb-1">00</span>
                                     <p class="text-[9px] sm:text-[10px] font-bold text-indigo-400 uppercase tracking-wider">Mins</p>
                                 </div>
                                 <span class="text-lg sm:text-xl font-bold text-indigo-300 timer-colon mt-[-15px] sm:mt-[-20px]">:</span>
-                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-xs border border-rose-50 min-w-[60px] sm:min-w-[70px]">
+                                <div class="bg-white px-2 py-2 sm:px-3 sm:py-3 rounded-xl shadow-sm border border-rose-50 min-w-[60px] sm:min-w-[70px]">
                                     <span id="timer-seconds" class="text-xl sm:text-3xl font-black text-rose-500 block leading-none mb-1">00</span>
                                     <p class="text-[9px] sm:text-[10px] font-bold text-rose-400 uppercase tracking-wider">Secs</p>
                                 </div>
@@ -210,13 +217,13 @@
                 </div>
             </div>
 
-            <!-- Board Syllabus Subject Columns (37 Chapters Total) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+            <!-- Science Subject Columns (37 Chapters Total) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 mb-8 sm:mb-10">
                 <!-- Physics (14 Chapters) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 hover:border-blue-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-blue-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-blue-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-blue-50 p-1.5 sm:p-2 rounded-xl">⚡</span> Physics
+                            <span class="text-xl sm:text-2xl bg-blue-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">⚡</span> Physics
                         </h2>
                         <div class="text-right">
                             <span id="phy-stats" class="block text-base sm:text-lg font-black text-blue-700 leading-none">0/14</span>
@@ -227,10 +234,10 @@
                 </div>
 
                 <!-- Chemistry (10 Chapters) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 hover:border-purple-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-purple-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-purple-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-purple-50 p-1.5 sm:p-2 rounded-xl">🧪</span> Chemistry
+                            <span class="text-xl sm:text-2xl bg-purple-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🧪</span> Chemistry
                         </h2>
                         <div class="text-right">
                             <span id="chem-stats" class="block text-base sm:text-lg font-black text-purple-700 leading-none">0/10</span>
@@ -241,10 +248,10 @@
                 </div>
 
                 <!-- Biology (13 Chapters) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 md:col-span-2 lg:col-span-1 hover:border-green-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 md:col-span-2 lg:col-span-1 hover:border-green-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-green-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-green-50 p-1.5 sm:p-2 rounded-xl">🧬</span> Biology
+                            <span class="text-xl sm:text-2xl bg-green-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🧬</span> Biology
                         </h2>
                         <div class="text-right">
                             <span id="bio-stats" class="block text-base sm:text-lg font-black text-green-700 leading-none">0/13</span>
@@ -254,6 +261,103 @@
                     <div id="biology-list" class="space-y-1 sm:space-y-2"></div>
                 </div>
             </div>
+
+            <!-- English Core Section Header (Latest Rationalized NCERT: 19 Chapters Total) -->
+            <section aria-label="English Core Syllabus">
+                <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-amber-100/80">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl bg-amber-50 p-2 rounded-xl border border-amber-100" aria-hidden="true">📚</span>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">English Core</h2>
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                                    Latest NCERT
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium">Flamingo (8 Prose + 5 Poems) &bull; Vistas (6 Chapters)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 sm:min-w-[200px]">
+                        <div class="flex-1">
+                            <div class="flex justify-between text-[11px] font-bold mb-1">
+                                <span class="text-slate-400 uppercase tracking-wider">English Progress</span>
+                                <span id="eng-total-stats" class="text-amber-700 font-black">0/19</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                <div id="eng-progress-fill" class="progress-bar-animated bg-gradient-to-r from-amber-400 to-teal-500 h-full rounded-full w-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English Books Grid (Flamingo + Vistas) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+                    <!-- Flamingo (13 Chapters: 8 Prose + 5 Poetry) -->
+                    <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-amber-200">
+                        <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-amber-600 flex items-center gap-2">
+                                <span class="text-xl sm:text-2xl bg-amber-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🦩</span> Flamingo
+                            </h3>
+                            <div class="text-right">
+                                <span id="flamingo-stats" class="block text-base sm:text-lg font-black text-amber-700 leading-none">0/13</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-amber-500 uppercase">Prose &amp; Poetry</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Prose
+                                </h4>
+                                <span class="text-[10px] font-bold text-slate-400">8 Chapters</span>
+                            </div>
+                            <div id="flamingo-prose-list" class="space-y-1 sm:space-y-2"></div>
+                        </div>
+
+                        <div class="pt-3 border-t border-dashed border-slate-200">
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Poetry
+                                </h4>
+                                <span class="text-[10px] font-bold text-slate-400">5 Poems</span>
+                            </div>
+                            <div id="flamingo-poetry-list" class="space-y-1 sm:space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Vistas (6 Chapters) -->
+                    <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-teal-200 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-teal-600 flex items-center gap-2">
+                                <span class="text-xl sm:text-2xl bg-teal-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">📖</span> Vistas
+                            </h3>
+                            <div class="text-right">
+                                <span id="vistas-stats" class="block text-base sm:text-lg font-black text-teal-700 leading-none">0/6</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-teal-500 uppercase">Supplementary</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-2.5 px-1">
+                            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Supplementary Reader
+                            </h4>
+                            <span class="text-[10px] font-bold text-slate-400">6 Chapters</span>
+                        </div>
+                        <div id="vistas-list" class="space-y-1 sm:space-y-2"></div>
+
+                        <div class="mt-auto pt-4">
+                            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                                <p class="font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                                    <span aria-hidden="true">ℹ️</span> Updated to Latest Rationalized NCERT
+                                </p>
+                                <p>
+                                    Deleted chapters excluded: <span class="italic">An Elementary School Classroom in a Slum</span> (Flamingo Poetry), <span class="italic">Should Wizard Hit Mommy?</span> and <span class="italic">Evans Tries an O-Level</span> (Vistas).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <!-- ================================================================ -->
@@ -265,7 +369,8 @@
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 lg:gap-8 mb-2">
                     <div class="w-full lg:w-[50%]">
                         <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-full text-xs font-bold mb-3 border border-amber-200">
-                            <span>📅</span> Targeted Midterm Focus
+                            <span aria-hidden="true">📅</span>
+                            <span id="hy-total-badge">Targeted Midterm Focus &bull; 38 Chapters</span>
                         </div>
                         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-2 tracking-tight leading-tight">
                             Half Yearly <span class="text-indigo-600 block sm:inline">Exams</span>
@@ -286,18 +391,18 @@
                             </div>
                             <div class="flex justify-between text-xs sm:text-sm font-medium">
                                 <span class="text-slate-500"><span id="hy-completed-count" class="text-slate-800 font-bold">0</span> Done</span>
-                                <span class="text-slate-500"><span id="hy-remaining-count" class="text-rose-500 font-bold">19</span> Left (Total 19)</span>
+                                <span class="text-slate-500"><span id="hy-remaining-count" class="text-rose-500 font-bold">38</span> Left (Total <span id="hy-total-count">38</span>)</span>
                             </div>
                         </div>
 
                         <!-- Start Deep Study Session Button -->
                         <div class="mt-6 sm:mt-8">
-                            <button onclick="openFocusSetup()"
+                            <button type="button" onclick="openFocusSetup()"
                                 class="group relative inline-flex items-center justify-center px-5 py-3.5 font-bold text-white transition-all duration-200 bg-indigo-600 rounded-2xl hover:bg-indigo-500 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 w-full sm:w-auto text-sm sm:text-base">
-                                <span class="mr-2 text-lg sm:text-xl">⏱️</span>
+                                <span class="mr-2 text-lg sm:text-xl" aria-hidden="true">⏱️</span>
                                 Start Deep Study Session
                                 <svg class="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>
@@ -310,15 +415,15 @@
                         <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white rounded-2xl p-5 sm:p-6 border border-indigo-700/50 shadow-xl relative overflow-hidden group">
                             <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-indigo-500/25 rounded-full blur-2xl pointer-events-none"></div>
 
-                            <div class="flex items-center justify-between mb-4 relative z-10">
+                            <div class="flex items-center justify-between mb-4 relative z-10 gap-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-xl">⏳</span>
+                                    <span class="text-xl" aria-hidden="true">⏳</span>
                                     <div>
                                         <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-indigo-200">Time Left</h3>
-                                        <p class="text-[11px] text-slate-300 font-semibold">Half Yearly Starts: 15 October 2026</p>
+                                        <p id="hy-timer-subtitle" class="text-[11px] text-slate-300 font-semibold">Half Yearly Starts: 15 October 2026</p>
                                     </div>
                                 </div>
-                                <span class="bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                                <span id="hy-timer-status-badge" class="bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider flex-shrink-0">
                                     Midterm
                                 </span>
                             </div>
@@ -347,9 +452,9 @@
                         </div>
 
                         <!-- Half Yearly Quick Subject Stats -->
-                        <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-100 shadow-xs grid grid-cols-3 gap-2">
+                        <div class="bg-slate-50/90 rounded-2xl p-3.5 sm:p-4 border border-slate-100 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <!-- Physics Mini -->
-                            <div class="bg-white p-2.5 rounded-xl border border-blue-100 text-center shadow-xs">
+                            <div class="bg-white p-2.5 rounded-xl border border-blue-100 text-center shadow-sm">
                                 <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wider block">Physics</span>
                                 <span id="hy-phy-stats" class="text-base sm:text-lg font-black text-blue-700 block">0/8</span>
                                 <div class="w-full bg-blue-50 rounded-full h-1.5 mt-1 overflow-hidden">
@@ -357,7 +462,7 @@
                                 </div>
                             </div>
                             <!-- Chemistry Mini -->
-                            <div class="bg-white p-2.5 rounded-xl border border-purple-100 text-center shadow-xs">
+                            <div class="bg-white p-2.5 rounded-xl border border-purple-100 text-center shadow-sm">
                                 <span class="text-[10px] font-bold text-purple-500 uppercase tracking-wider block">Chemistry</span>
                                 <span id="hy-chem-stats" class="text-base sm:text-lg font-black text-purple-700 block">0/5</span>
                                 <div class="w-full bg-purple-50 rounded-full h-1.5 mt-1 overflow-hidden">
@@ -365,11 +470,19 @@
                                 </div>
                             </div>
                             <!-- Biology Mini -->
-                            <div class="bg-white p-2.5 rounded-xl border border-green-100 text-center shadow-xs">
+                            <div class="bg-white p-2.5 rounded-xl border border-green-100 text-center shadow-sm">
                                 <span class="text-[10px] font-bold text-green-500 uppercase tracking-wider block">Biology</span>
                                 <span id="hy-bio-stats" class="text-base sm:text-lg font-black text-green-700 block">0/6</span>
                                 <div class="w-full bg-green-50 rounded-full h-1.5 mt-1 overflow-hidden">
                                     <div id="hy-bio-progress-fill" class="bg-green-500 h-full rounded-full w-0 progress-bar-animated"></div>
+                                </div>
+                            </div>
+                            <!-- English Mini -->
+                            <div class="bg-white p-2.5 rounded-xl border border-amber-100 text-center shadow-sm">
+                                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider block">English</span>
+                                <span id="hy-eng-stats" class="text-base sm:text-lg font-black text-amber-700 block">0/19</span>
+                                <div class="w-full bg-amber-50 rounded-full h-1.5 mt-1 overflow-hidden">
+                                    <div id="hy-eng-progress-fill" class="bg-amber-500 h-full rounded-full w-0 progress-bar-animated"></div>
                                 </div>
                             </div>
                         </div>
@@ -377,13 +490,13 @@
                 </div>
             </div>
 
-            <!-- Half Yearly Selected Chapters (19 Chapters Total) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+            <!-- Half Yearly Selected Science Chapters (19 Chapters Total) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 mb-8 sm:mb-10">
                 <!-- Physics (8 Chapters: Ch 1 to 8) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 hover:border-blue-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-blue-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-blue-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-blue-50 p-1.5 sm:p-2 rounded-xl">⚡</span> Physics
+                            <span class="text-xl sm:text-2xl bg-blue-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">⚡</span> Physics
                         </h2>
                         <div class="text-right">
                             <span id="hy-col-phy-stats" class="block text-base sm:text-lg font-black text-blue-700 leading-none">0/8</span>
@@ -394,10 +507,10 @@
                 </div>
 
                 <!-- Chemistry (5 Chapters: Ch 1 to 5) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 hover:border-purple-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-purple-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-purple-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-purple-50 p-1.5 sm:p-2 rounded-xl">🧪</span> Chemistry
+                            <span class="text-xl sm:text-2xl bg-purple-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🧪</span> Chemistry
                         </h2>
                         <div class="text-right">
                             <span id="hy-col-chem-stats" class="block text-base sm:text-lg font-black text-purple-700 leading-none">0/5</span>
@@ -408,10 +521,10 @@
                 </div>
 
                 <!-- Biology (6 Chapters: Ch 4, 7, 11, 12, 13, 8) -->
-                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-xs border border-slate-100 md:col-span-2 lg:col-span-1 hover:border-green-200">
+                <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 md:col-span-2 lg:col-span-1 hover:border-green-200">
                     <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
                         <h2 class="text-lg sm:text-xl font-extrabold text-green-600 flex items-center gap-2">
-                            <span class="text-xl sm:text-2xl bg-green-50 p-1.5 sm:p-2 rounded-xl">🧬</span> Biology
+                            <span class="text-xl sm:text-2xl bg-green-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🧬</span> Biology
                         </h2>
                         <div class="text-right">
                             <span id="hy-col-bio-stats" class="block text-base sm:text-lg font-black text-green-700 leading-none">0/6</span>
@@ -421,23 +534,120 @@
                     <div id="hy-biology-list" class="space-y-1 sm:space-y-2"></div>
                 </div>
             </div>
+
+            <!-- Half Yearly English Core Section (Flamingo & Vistas: 19 Chapters) -->
+            <section aria-label="Half Yearly English Core Syllabus">
+                <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-amber-100/80">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl bg-amber-50 p-2 rounded-xl border border-amber-100" aria-hidden="true">📚</span>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">English Core</h2>
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                                    Latest NCERT
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium">Flamingo (8 Prose + 5 Poems) &bull; Vistas (6 Chapters)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 sm:min-w-[200px]">
+                        <div class="flex-1">
+                            <div class="flex justify-between text-[11px] font-bold mb-1">
+                                <span class="text-slate-400 uppercase tracking-wider">English Progress</span>
+                                <span id="hy-eng-total-stats" class="text-amber-700 font-black">0/19</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                <div id="hy-eng-bar-fill" class="progress-bar-animated bg-gradient-to-r from-amber-400 to-teal-500 h-full rounded-full w-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+                    <!-- Half Yearly Flamingo -->
+                    <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-amber-200">
+                        <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-amber-600 flex items-center gap-2">
+                                <span class="text-xl sm:text-2xl bg-amber-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">🦩</span> Flamingo
+                            </h3>
+                            <div class="text-right">
+                                <span id="hy-flamingo-stats" class="block text-base sm:text-lg font-black text-amber-700 leading-none">0/13</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-amber-500 uppercase">Prose &amp; Poetry</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Prose
+                                </h4>
+                                <span class="text-[10px] font-bold text-slate-400">8 Chapters</span>
+                            </div>
+                            <div id="hy-flamingo-prose-list" class="space-y-1 sm:space-y-2"></div>
+                        </div>
+
+                        <div class="pt-3 border-t border-dashed border-slate-200">
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Poetry
+                                </h4>
+                                <span class="text-[10px] font-bold text-slate-400">5 Poems</span>
+                            </div>
+                            <div id="hy-flamingo-poetry-list" class="space-y-1 sm:space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Half Yearly Vistas -->
+                    <div class="subject-col bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-slate-100 hover:border-teal-200 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-slate-100">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-teal-600 flex items-center gap-2">
+                                <span class="text-xl sm:text-2xl bg-teal-50 p-1.5 sm:p-2 rounded-xl" aria-hidden="true">📖</span> Vistas
+                            </h3>
+                            <div class="text-right">
+                                <span id="hy-vistas-stats" class="block text-base sm:text-lg font-black text-teal-700 leading-none">0/6</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-teal-500 uppercase">Supplementary</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-2.5 px-1">
+                            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Supplementary Reader
+                            </h4>
+                            <span class="text-[10px] font-bold text-slate-400">6 Chapters</span>
+                        </div>
+                        <div id="hy-vistas-list" class="space-y-1 sm:space-y-2"></div>
+
+                        <div class="mt-auto pt-4">
+                            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                                <p class="font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                                    <span aria-hidden="true">ℹ️</span> Independent Midterm Progress
+                                </p>
+                                <p>
+                                    Checkmarks in Half Yearly are saved separately from Board Exams. Includes the complete latest rationalized NCERT Flamingo &amp; Vistas chapter list.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
     <!-- ==================================================================== -->
     <!-- SHARED FOCUS TIMER SETUP MODAL (WITH QUICK PRESETS)                  -->
     <!-- ==================================================================== -->
-    <div id="focus-setup-modal"
+    <div id="focus-setup-modal" role="dialog" aria-modal="true" aria-labelledby="focus-modal-title"
         class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-40 hidden flex items-center justify-center p-4 transition-opacity opacity-0">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-300 border border-slate-100"
             id="focus-modal-content">
             <div class="flex justify-between items-center mb-4">
                 <div class="flex items-center gap-2">
-                    <span class="text-2xl">⏱️</span>
-                    <h3 class="text-xl sm:text-2xl font-black text-slate-800">Set Study Timer</h3>
+                    <span class="text-2xl" aria-hidden="true">⏱️</span>
+                    <h3 id="focus-modal-title" class="text-xl sm:text-2xl font-black text-slate-800">Set Study Timer</h3>
                 </div>
-                <button onclick="closeFocusSetup()" class="text-slate-400 hover:text-rose-500 transition-colors p-1.5 rounded-lg hover:bg-slate-100">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <button type="button" onclick="closeFocusSetup()" aria-label="Close timer setup"
+                    class="text-slate-400 hover:text-rose-500 transition-colors p-1.5 rounded-lg hover:bg-slate-100">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -450,7 +660,7 @@
 
             <!-- Quick Presets -->
             <div class="mb-5">
-                <label class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Quick Presets</label>
+                <span class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Quick Presets</span>
                 <div class="grid grid-cols-4 gap-2 text-center text-xs font-bold">
                     <button id="preset-25" type="button" onclick="setTimerPreset(25)"
                         class="timer-preset-btn py-2 px-1 rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">
@@ -465,7 +675,7 @@
                         1 hr
                     </button>
                     <button id="preset-120" type="button" onclick="setTimerPreset(120)"
-                        class="timer-preset-btn py-2 px-1 rounded-xl bg-indigo-600 text-white shadow-xs">
+                        class="timer-preset-btn active py-2 px-1 rounded-xl bg-indigo-600 text-white shadow-sm">
                         2 hr
                     </button>
                 </div>
@@ -474,19 +684,19 @@
             <!-- Custom Hours & Minutes Input -->
             <div class="flex gap-3 sm:gap-4 mb-6 sm:mb-7">
                 <div class="flex-1">
-                    <label class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase mb-2">Hours</label>
-                    <input type="number" id="input-hours" min="0" max="12" value="2"
+                    <label for="input-hours" class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase mb-2">Hours</label>
+                    <input type="number" id="input-hours" min="0" max="12" value="2" oninput="clearActivePresetHighlight()"
                         class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xl sm:text-2xl font-bold rounded-xl px-3 py-3 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                 </div>
                 <div class="flex items-center pt-5 sm:pt-6 text-xl sm:text-2xl font-bold text-slate-300">:</div>
                 <div class="flex-1">
-                    <label class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase mb-2">Minutes</label>
-                    <input type="number" id="input-minutes" min="0" max="59" value="0"
+                    <label for="input-minutes" class="block text-[10px] sm:text-xs font-bold text-slate-400 uppercase mb-2">Minutes</label>
+                    <input type="number" id="input-minutes" min="0" max="59" value="0" oninput="clearActivePresetHighlight()"
                         class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xl sm:text-2xl font-bold rounded-xl px-3 py-3 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                 </div>
             </div>
 
-            <button onclick="startFocusTimerFromInput()"
+            <button type="button" onclick="startFocusTimerFromInput()"
                 class="w-full bg-indigo-600 text-white font-bold py-3.5 sm:py-4 rounded-xl hover:bg-indigo-500 transition-colors text-base sm:text-lg shadow-lg shadow-indigo-600/25 active:scale-95">
                 Begin Deep Focus
             </button>
@@ -496,8 +706,8 @@
     <!-- ==================================================================== -->
     <!-- FULLSCREEN FOCUS STUDY OVERLAY (WITH LIVE TOP PROGRESS BAR)          -->
     <!-- ==================================================================== -->
-    <div id="focus-overlay"
-        class="fixed inset-0 focus-bg z-50 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-500 cursor-default">
+    <div id="focus-overlay" role="dialog" aria-modal="true" aria-label="Deep Focus Study Timer"
+        class="fixed inset-0 focus-bg z-50 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-500 cursor-default px-4">
 
         <!-- Top Live Elapsed Progress Bar -->
         <div id="focus-session-progress"></div>
@@ -505,14 +715,14 @@
         <!-- Double Tap Hint -->
         <div id="focus-hint"
             class="absolute top-10 sm:top-16 text-slate-400/80 font-semibold text-xs sm:text-sm tracking-widest uppercase flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md">
-            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
             </svg>
             Double tap anywhere to show controls
         </div>
 
-        <div id="focus-time-display" class="focus-text pointer-events-none">
+        <div id="focus-time-display" class="focus-text pointer-events-none select-none">
             2:00:00
         </div>
 
@@ -525,26 +735,26 @@
         <div id="focus-controls" class="absolute bottom-12 sm:bottom-16 w-full px-6 flex flex-col items-center gap-6">
             <div id="focus-session-stats"
                 class="text-slate-300 text-xs sm:text-sm font-semibold tracking-wide bg-slate-900/80 border border-slate-700/60 px-5 py-2 rounded-full backdrop-blur-md shadow-lg">
-                Session Active • Live Syncing
+                Session Active &bull; Live Syncing
             </div>
 
             <div class="flex items-center gap-4 sm:gap-6">
                 <!-- Pause/Resume Button -->
-                <button id="toggle-pause-btn" onclick="togglePauseFocusTimer(event)"
+                <button type="button" id="toggle-pause-btn" onclick="togglePauseFocusTimer(event)"
                     class="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-7 py-3.5 rounded-full font-bold transition-all active:scale-95 min-w-[140px] shadow-[0_8px_30px_rgb(79,70,229,0.4)]">
-                    <svg id="icon-pause" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <svg id="icon-pause" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
                     </svg>
-                    <svg id="icon-resume" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <svg id="icon-resume" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M8 5v14l11-7z" />
                     </svg>
                     <span id="text-pause-resume">Pause</span>
                 </button>
 
                 <!-- Stop Button -->
-                <button onclick="promptStopTimer(event)"
+                <button type="button" onclick="promptStopTimer(event)"
                     class="flex items-center justify-center p-3.5 sm:px-6 bg-rose-950/50 border border-rose-800/80 hover:bg-rose-600 text-rose-200 hover:text-white rounded-full font-bold transition-all active:scale-95 shadow-[0_8px_30px_rgb(0,0,0,0.5)] group">
-                    <svg class="w-5 h-5 sm:mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-5 h-5 sm:mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -559,24 +769,24 @@
     <!-- ==================================================================== -->
     <!-- STOP FOCUS TIMER CONFIRMATION MODAL                                  -->
     <!-- ==================================================================== -->
-    <div id="stop-confirm-modal"
+    <div id="stop-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="stop-modal-title"
         class="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4 transition-opacity opacity-0">
         <div class="bg-slate-900 border border-slate-700/80 p-6 sm:p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl transform scale-95 transition-transform duration-300"
             id="stop-modal-content">
             <div class="w-16 h-16 bg-rose-900/30 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-rose-800/40">
-                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
             </div>
-            <h3 class="text-white text-xl sm:text-2xl font-bold mb-2">End Session Early?</h3>
+            <h3 id="stop-modal-title" class="text-white text-xl sm:text-2xl font-bold mb-2">End Session Early?</h3>
             <p class="text-slate-400 text-sm mb-8">All your focused study time is securely recorded and saved.</p>
             <div class="flex gap-3">
-                <button onclick="cancelStopTimer()"
+                <button type="button" onclick="cancelStopTimer()"
                     class="flex-1 px-4 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold transition-colors">
                     Resume
                 </button>
-                <button onclick="confirmStopTimer()"
+                <button type="button" onclick="confirmStopTimer()"
                     class="flex-1 px-4 py-3 bg-rose-600 hover:bg-rose-500 text-white rounded-xl font-bold transition-colors shadow-lg">
                     End Session
                 </button>
@@ -585,12 +795,12 @@
     </div>
 
     <!-- ==================================================================== -->
-    <!-- INTERACTIVE FLOATING TOAST NOTIFICATION                             -->
+    <!-- INTERACTIVE FLOATING TOAST NOTIFICATION                              -->
     <!-- ==================================================================== -->
-    <div id="toast-notification"
-        class="fixed bottom-6 right-6 z-50 bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/60 backdrop-blur-md flex items-center gap-3 pointer-events-none">
-        <span id="toast-icon" class="text-lg">🎉</span>
-        <span id="toast-message" class="text-xs sm:text-sm font-semibold">Chapter marked complete!</span>
+    <div id="toast-notification" role="status" aria-live="polite"
+        class="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/60 backdrop-blur-md flex items-center gap-3 pointer-events-none">
+        <span id="toast-icon" class="text-lg flex-shrink-0" aria-hidden="true">🎉</span>
+        <span id="toast-message" class="text-xs sm:text-sm font-semibold truncate">Chapter marked complete!</span>
     </div>
 
     <!-- External JavaScript File -->
